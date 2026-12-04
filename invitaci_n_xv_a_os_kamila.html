@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV Años - Kamila</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome (Iconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES DE DISEÑO --- */
+        :root {
+            --color-vino: #600b0b;
+            --color-vino-medio: #450606;
+            --color-vino-oscuro: #2a0303;
+            --color-dorado: #c5a059;
+            --color-dorado-brillo: #f3dca2;
+            --color-dorado-oscuro: #8f6b29;
+            --color-crema: #f4e8d5;
+            --color-texto: #2b0404;
+            --fuente-caligrafica: 'Great Vibes', cursive;
+            --fuente-titulos: 'Cinzel', serif;
+            --fuente-cuerpo: 'Lora', serif;
+            --fondo-pergamino: rgba(244, 232, 213, 0.95);
+        }
+
+        /* --- RESET Y ESTILOS BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--color-vino-oscuro);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.envelope-locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* --- PANTALLA DE BIENVENIDA: SOBRE DE TERCIOPELO Y SELLO DE LACRE --- */
+        .envelope-screen {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #520808 0%, #240202 75%, #120000 100%);
+            transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s ease;
+            overflow: hidden;
+        }
+
+        /* Patrón damasco sutil en el sobre */
+        .envelope-screen::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.14;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 10 C48 22, 58 22, 70 40 C58 58, 48 58, 40 70 C32 58, 22 58, 10 40 C22 22, 32 22, 40 10 Z' fill='none' stroke='%23e6c887' stroke-width='1.2'/%3E%3Ccircle cx='40' cy='40' r='5' fill='none' stroke='%23e6c887' stroke-width='1'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* Solapas del sobre */
+        .envelope-flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 54%;
+            background: linear-gradient(180deg, #3c0404 0%, #600b0b 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-bottom: 2px solid var(--color-dorado);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+            transform-origin: top center;
+            transition: transform 1.15s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+        }
+
+        .envelope-flap-top::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 42%, rgba(243, 220, 162, 0.22) 50%, transparent 58%);
+        }
+
+        .envelope-flap-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(0deg, #280202 0%, #4d0707 100%);
+            clip-path: polygon(0 100%, 100% 100%, 50% 0);
+            transition: transform 1.15s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .envelope-screen.is-opening .envelope-flap-top {
+            transform: rotateX(180deg) translateY(-20px);
+        }
+
+        .envelope-screen.is-opening .envelope-flap-bottom {
+            transform: translateY(100%);
+        }
+
+        .envelope-screen.is-opening .seal-wrapper {
+            transform: scale(1.12);
+            opacity: 0;
+        }
+
+        .envelope-screen.is-opened {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .seal-wrapper {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.8s ease, opacity 0.7s ease;
+        }
+
+        .envelope-subtitle {
+            font-family: var(--fuente-titulos);
+            color: var(--color-dorado-brillo);
+            font-size: clamp(0.85rem, 3.5vw, 1.05rem);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Sello de Lacre Dorado con Monograma K */
+        .wax-seal-btn {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid var(--color-dorado-brillo);
+            background: radial-gradient(circle at 32% 30%, #f7e4b2 0%, #c5a059 48%, #7d5b1e 92%, #593f10 100%);
+            box-shadow:
+                0 14px 32px rgba(0, 0, 0, 0.8),
+                0 0 25px rgba(197, 160, 89, 0.55),
+                inset 0 3px 8px rgba(255, 250, 230, 0.75),
+                inset 0 -5px 12px rgba(58, 38, 6, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            animation: sealPulse 2.8s infinite ease-in-out;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .wax-seal-btn::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(42, 3, 3, 0.55);
+        }
+
+        .wax-seal-btn:hover,
+        .wax-seal-btn:active {
+            transform: scale(1.07);
+            box-shadow:
+                0 18px 38px rgba(0, 0, 0, 0.9),
+                0 0 38px rgba(243, 220, 162, 0.85),
+                inset 0 3px 10px rgba(255, 255, 255, 0.85);
+        }
+
+        .wax-monogram {
+            font-family: var(--fuente-caligrafica);
+            font-size: 4rem;
+            color: var(--color-vino-oscuro);
+            line-height: 1;
+            padding: 0 10px;
+            text-shadow: 0 1px 1px rgba(255, 245, 215, 0.7);
+            transform: translateY(3px);
+        }
+
+        @keyframes sealPulse {
+            0%, 100% {
+                box-shadow:
+                    0 14px 32px rgba(0, 0, 0, 0.8),
+                    0 0 20px rgba(197, 160, 89, 0.45),
+                    inset 0 3px 8px rgba(255, 250, 230, 0.75);
+            }
+            50% {
+                box-shadow:
+                    0 16px 36px rgba(0, 0, 0, 0.85),
+                    0 0 36px rgba(243, 220, 162, 0.85),
+                    inset 0 3px 10px rgba(255, 250, 230, 0.85);
+            }
+        }
+
+        .envelope-hint {
+            margin-top: 22px;
+            font-family: var(--fuente-cuerpo);
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--color-crema);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+            letter-spacing: 0.5px;
+        }
+
+        .open-invite-btn {
+            margin-top: 14px;
+            padding: 10px 26px;
+            border-radius: 50px;
+            border: 1.5px solid var(--color-dorado-brillo);
+            background: rgba(42, 3, 3, 0.8);
+            color: var(--color-dorado-brillo);
+            font-family: var(--fuente-titulos);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .open-invite-btn:hover {
+            background: var(--color-dorado);
+            color: var(--color-vino-oscuro);
+        }
+
+        /* --- FONDO ATMOSFÉRICO --- */
+        .bg-fixed {
+            position: fixed;
+            inset: 0;
+            background-color: var(--color-vino-oscuro);
+            background-image:
+                url('fondo.jpg'),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 8 C62 26, 74 26, 92 50 C74 74, 62 74, 50 92 C38 74, 26 74, 8 50 C26 26, 38 26, 50 8 Z' fill='none' stroke='%23c5a059' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cpath d='M50 24 C57 35, 65 35, 76 50 C65 65, 57 65, 50 76 C43 65, 35 65, 24 50 C35 35, 43 35, 50 24 Z' fill='none' stroke='%23c5a059' stroke-opacity='0.1' stroke-width='1'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%23c5a059' fill-opacity='0.12'/%3E%3C/svg%3E"),
+                radial-gradient(circle at 50% 15%, #5c0909 0%, #2a0303 60%, #140101 100%);
+            background-size: cover, 100px 100px, cover;
+            background-position: center top, center center, center center;
+            background-repeat: no-repeat, repeat, no-repeat;
+            z-index: -3;
+        }
+
+        /* Capa oscura degradada en tono vino sobre el fondo */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 25%, rgba(243, 220, 162, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(243, 220, 162, 0.12) 0%, transparent 45%),
+                linear-gradient(180deg, rgba(42, 3, 3, 0.55) 0%, rgba(20, 0, 0, 0.82) 100%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Lienzo de partículas doradas y pétalos */
+        #ambientCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--fuente-titulos);
+            font-weight: 400;
+            color: var(--color-vino-oscuro);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img, iframe {
+            max-width: 100%;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- TARJETAS TIPO PERGAMINO --- */
+        .pergamino {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+            background:
+                radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255, 250, 235, 0.65) 0%, transparent 55%),
+                var(--fondo-pergamino);
+            border: 5px double var(--color-dorado);
+            border-radius: 18px;
+            box-shadow:
+                0 20px 48px rgba(0, 0, 0, 0.85),
+                0 0 24px rgba(197, 160, 89, 0.2),
+                inset 0 0 36px rgba(197, 160, 89, 0.22);
+            padding: 36px 18px;
+            margin: 28px auto;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        }
+
+        /* Marco interior fino dorado */
+        .pergamino-inner-border {
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            border-radius: 11px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Esquinas ornamentales barrocas en SVG dorado (SIN corona) */
+        .corner-ornament {
+            position: absolute;
+            width: 46px;
+            height: 46px;
+            color: var(--color-dorado);
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.9;
+            filter: drop-shadow(0 1px 2px rgba(42, 3, 3, 0.25));
+        }
+
+        .corner-tl { top: 6px; left: 6px; }
+        .corner-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+        .corner-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+        .corner-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+        .pergamino-body {
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Animación de entrada al hacer scroll */
+        .reveal-card {
+            opacity: 0;
+            transform: translateY(32px) scale(0.985);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-card.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .section-title {
+            display: inline-block;
+            width: 100%;
+            max-width: 100%;
+            text-align: center;
+            font-family: var(--fuente-caligrafica);
+            font-size: clamp(2.3rem, 8vw, 3.4rem);
+            color: var(--color-vino);
+            margin-bottom: 4px;
+            padding: 0 18px;
+            line-height: 1.25;
+            overflow: visible;
+            text-shadow: 0 2px 6px rgba(197, 160, 89, 0.35);
+        }
+
+        .divider {
+            width: 165px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--color-dorado), var(--color-dorado-brillo), var(--color-dorado), transparent);
+            margin: 16px auto 24px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .divider::after {
+            content: '\f004';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--color-vino);
+            font-size: 0.88rem;
+            background-color: var(--color-crema);
+            padding: 0 12px;
+            position: absolute;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(197, 160, 89, 0.45);
+        }
+
+        /* --- BOTONES CON EFECTO DESTELLO --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background-color: transparent;
+            color: var(--color-vino);
+            border: 2px solid var(--color-dorado);
+            border-radius: 50px;
+            font-family: var(--fuente-cuerpo);
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            margin-top: 16px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-dorado-oscuro), var(--color-dorado));
+            transition: width 0.35s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            color: var(--color-crema);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(96, 11, 11, 0.28);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, var(--color-vino) 0%, #3d0404 100%);
+            color: var(--color-dorado-brillo);
+            border-color: var(--color-dorado);
+            box-shadow: 0 8px 22px rgba(96, 11, 11, 0.38);
+            padding: 13px 28px;
+        }
+
+        .btn-whatsapp::before {
+            background: linear-gradient(135deg, #2a0303 0%, var(--color-vino) 100%);
+        }
+
+        /* Destello diagonal animado en botón de WhatsApp */
+        .btn-whatsapp::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(243, 220, 162, 0.45), transparent);
+            transform: rotate(25deg);
+            animation: btnShimmer 3.6s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes btnShimmer {
+            0%, 60% { left: -75%; }
+            100% { left: 135%; }
+        }
+
+        .btn-whatsapp:hover {
+            border-color: var(--color-dorado-brillo);
+            color: #ffffff;
+            box-shadow: 0 10px 26px rgba(96, 11, 11, 0.5), 0 0 16px rgba(197, 160, 89, 0.45);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            text-align: center;
+            padding: 12px 0 6px;
+        }
+
+        .hero-ornament-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--color-dorado);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-ornament-line span {
+            display: inline-block;
+            width: 44px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-dorado), transparent);
+        }
+
+        .hero h2 {
+            font-size: clamp(0.95rem, 3.8vw, 1.35rem);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--color-vino);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* Nombre Kamila con efecto lámina de oro animado y padding lateral para evitar recortes en celulares */
+        .hero h1 {
+            display: inline-block;
+            max-width: 100%;
+            padding: 0 18px;
+            line-height: 1.25;
+            overflow: visible;
+            font-family: var(--fuente-caligrafica);
+            font-size: clamp(3.1rem, 13vw, 6.8rem);
+            margin: 4px auto 12px;
+            background: linear-gradient(
+                110deg,
+                #470606 15%,
+                #781212 32%,
+                #c5a059 46%,
+                #f3dca2 50%,
+                #c5a059 54%,
+                #600b0b 68%,
+                #2a0303 85%
+            );
+            background-size: 240% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 3px 6px rgba(42, 3, 3, 0.22));
+            animation: goldFoilShimmer 5.5s linear infinite;
+        }
+
+        @keyframes goldFoilShimmer {
+            0% { background-position: 200% center; }
+            100% { background-position: -40% center; }
+        }
+
+        .hero .frase-hero {
+            font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+            font-style: italic;
+            color: var(--color-texto);
+            max-width: 540px;
+            margin: 0 auto 18px;
+            line-height: 1.75;
+        }
+
+        .fecha-evento {
+            font-family: var(--fuente-titulos);
+            font-size: clamp(1.05rem, 4.3vw, 1.45rem);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 8px 0;
+            color: var(--color-vino);
+            font-weight: 700;
+        }
+
+        .countdown-title {
+            margin-top: 26px;
+            font-family: var(--fuente-titulos);
+            color: var(--color-vino);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        /* --- CUENTA REGRESIVA --- */
+        .countdown-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            max-width: 450px;
+            margin: 14px auto 0;
+        }
+
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.84) 0%, rgba(244, 232, 213, 0.65) 100%);
+            padding: 13px 4px;
+            border-radius: 12px;
+            border: 1.5px solid var(--color-dorado);
+            box-shadow:
+                0 6px 14px rgba(42, 3, 3, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 45%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .countdown-number {
+            font-family: var(--fuente-titulos);
+            font-size: clamp(1.4rem, 5.8vw, 2.35rem);
+            font-weight: 700;
+            color: var(--color-vino);
+            line-height: 1;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .countdown-number.tick {
+            transform: scale(1.12);
+            color: #8a1111;
+        }
+
+        .countdown-label {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--color-texto);
+            margin-top: 7px;
+            font-weight: 600;
+        }
+
+        /* --- UBICACIONES --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+            margin-top: 16px;
+        }
+
+        .info-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.44) 100%);
+            padding: 24px 14px;
+            border-radius: 14px;
+            border: 1.5px solid var(--color-dorado);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(42, 3, 3, 0.08);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(42, 3, 3, 0.14);
+        }
+
+        .info-card > i {
+            font-size: 2rem;
+            color: var(--color-vino);
+            margin-bottom: 10px;
+            filter: drop-shadow(0 2px 4px rgba(197, 160, 89, 0.4));
+        }
+
+        .info-card h4 {
+            font-size: clamp(1.08rem, 4.2vw, 1.24rem);
+            margin-bottom: 6px;
+            color: var(--color-vino-oscuro);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-card .hora {
+            font-weight: 700;
+            color: var(--color-vino);
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            letter-spacing: 1.5px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 200px;
+            border: 2px solid var(--color-dorado);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #e9decb;
+            box-shadow: 0 4px 12px rgba(42, 3, 3, 0.12);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- VESTIMENTA Y CONFIRMACIÓN --- */
+        .dresscode-content,
+        .rsvp-content {
+            text-align: center;
+        }
+
+        .dresscode-content > i,
+        .rsvp-content > i {
+            font-size: 2.2rem;
+            color: var(--color-vino);
+            margin-bottom: 10px;
+            filter: drop-shadow(0 2px 4px rgba(197, 160, 89, 0.4));
+        }
+
+        .dresscode-label {
+            font-family: var(--fuente-titulos);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-vino-oscuro);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .dresscode-note {
+            font-size: 0.96rem;
+            margin-top: 8px;
+            color: var(--color-texto);
+        }
+
+        /* Muestra circular en tono vino con aro dorado giratorio */
+        .swatch-wrapper {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            margin: 14px auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .swatch-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px dashed var(--color-dorado);
+            animation: spinRing 14s linear infinite;
+        }
+
+        @keyframes spinRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .color-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 2.5px solid var(--color-dorado-brillo);
+            box-shadow:
+                0 6px 16px rgba(42, 3, 3, 0.35),
+                inset 0 2px 6px rgba(255, 255, 255, 0.25);
+            background: radial-gradient(circle at 35% 30%, #851212 0%, #600b0b 55%, #380404 100%);
+        }
+
+        .section-separator {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-dorado), transparent);
+            margin: 34px 0;
+        }
+
+        .rsvp-phone {
+            font-family: var(--fuente-titulos);
+            font-size: clamp(1.35rem, 5vw, 1.85rem);
+            font-weight: 700;
+            color: var(--color-vino);
+            margin: 8px 0 14px;
+            letter-spacing: 1.5px;
+        }
+
+        .notas {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 0.98rem;
+            color: var(--color-vino-oscuro);
+            font-weight: 600;
+            font-style: italic;
+            border-top: 1.5px dashed var(--color-dorado);
+            padding-top: 18px;
+        }
+
+        .notas i {
+            color: var(--color-vino);
+            margin-right: 6px;
+            font-size: 1.05rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 18px 20px 48px;
+            font-size: 0.95rem;
+            color: var(--color-crema);
+            text-shadow: 1px 2px 5px rgba(0, 0, 0, 0.95);
+            position: relative;
+            z-index: 2;
+        }
+
+        footer h3 {
+            display: inline-block;
+            max-width: 100%;
+            font-family: var(--fuente-caligrafica);
+            color: var(--color-dorado-brillo);
+            font-size: clamp(2.6rem, 9vw, 3.4rem);
+            line-height: 1.25;
+            padding: 0 18px;
+            margin-bottom: 4px;
+            overflow: visible;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+        }
+
+        /* --- RESPONSIVE: PANTALLAS MUY PEQUEÑAS (< 380px) --- */
+        @media (max-width: 380px) {
+            .pergamino {
+                padding: 32px 12px;
+            }
+
+            .hero h1 {
+                font-size: 2.85rem;
+                padding: 0 16px;
+            }
+
+            .countdown-container {
+                gap: 6px;
+            }
+
+            .countdown-label {
+                font-size: 0.56rem;
+                letter-spacing: 0.8px;
+            }
+        }
+
+        /* --- RESPONSIVE: TABLETS Y ESCRITORIO (>= 768px) --- */
+        @media (min-width: 768px) {
+            .pergamino {
+                padding: 56px 48px;
+                margin: 40px auto;
+            }
+
+            .pergamino:hover {
+                transform: translateY(-4px);
+                box-shadow:
+                    0 28px 65px rgba(0, 0, 0, 0.9),
+                    0 0 36px rgba(243, 220, 162, 0.28),
+                    inset 0 0 45px rgba(197, 160, 89, 0.28);
+            }
+
+            .corner-ornament {
+                width: 72px;
+                height: 72px;
+            }
+
+            .corner-tl { top: 8px; left: 8px; }
+            .corner-tr { top: 8px; right: 8px; }
+            .corner-bl { bottom: 8px; left: 8px; }
+            .corner-br { bottom: 8px; right: 8px; }
+
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .info-card h4 {
+                min-height: 2.8rem;
+            }
+
+            .countdown-container {
+                gap: 15px;
+            }
+
+            .countdown-label {
+                font-size: 0.66rem;
+                letter-spacing: 1.5px;
+            }
+        }
+    </style>
+</head>
+<body class="envelope-locked">
+
+    <!-- PANTALLA DE BIENVENIDA: SOBRE DE TERCIOPELO VINO CON SELLO DE LACRE DORADO -->
+    <div class="envelope-screen" id="envelopeScreen" role="dialog" aria-modal="true" aria-label="Invitación de Mis XV Años - Kamila">
+        <div class="envelope-flap-top"></div>
+        <div class="envelope-flap-bottom"></div>
+        
+        <div class="seal-wrapper">
+            <p class="envelope-subtitle">Mis XV Años</p>
+            <button type="button" class="wax-seal-btn" onclick="abrirInvitacion()" aria-label="Abrir invitación con monograma K">
+                <span class="wax-monogram">K</span>
+            </button>
+            <p class="envelope-hint">Toca el sello para abrir</p>
+            <button type="button" class="open-invite-btn" onclick="abrirInvitacion()">
+                Abrir Invitación
+            </button>
+        </div>
+    </div>
+
+    <!-- FONDO FIJO Y CAPA OSCURA DEGRADADA EN TONO VINO -->
+    <div class="bg-fixed" aria-hidden="true"></div>
+    <div class="overlay" aria-hidden="true"></div>
+
+    <!-- LIENZO DE PARTÍCULAS DORADAS Y PÉTALOS -->
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+    <main class="container">
+        <!-- BLOQUE 1: PORTADA Y CUENTA REGRESIVA -->
+        <section class="pergamino reveal-card">
+            <div class="pergamino-inner-border" aria-hidden="true"></div>
+            <!-- Esquinas ornamentales barrocas en SVG dorado (SIN corona) -->
+            <svg class="corner-ornament corner-tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 52V22C12 16.4772 16.4772 12 22 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M16 16C24 16 28 22 24 28C20 34 14 28 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M16 16C16 24 22 28 28 24C34 20 28 14 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="15" cy="15" r="3" fill="currentColor"/>
+            </svg>
+            <svg class="corner-ornament corner-tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 52V22C12 16.4772 16.4772 12 22 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M16 16C24 16 28 22 24 28C20 34 14 28 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M16 16C16 24 22 28 28 24C34 20 28 14 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="15" cy="15" r="3" fill="currentColor"/>
+            </svg>
+            <svg class="corner-ornament corner-bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 52V22C12 16.4772 16.4772 12 22 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M16 16C24 16 28 22 24 28C20 34 14 28 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M16 16C16 24 22 28 28 24C34 20 28 14 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="15" cy="15" r="3" fill="currentColor"/>
+            </svg>
+            <svg class="corner-ornament corner-br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 52V22C12 16.4772 16.4772 12 22 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M16 16C24 16 28 22 24 28C20 34 14 28 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M16 16C16 24 22 28 28 24C34 20 28 14 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="15" cy="15" r="3" fill="currentColor"/>
+            </svg>
+
+            <div class="pergamino-body">
+                <header class="hero">
+                    <div class="hero-ornament-line" aria-hidden="true">
+                        <span></span>❖<span></span>
+                    </div>
+                    <h2>MIS XV AÑOS</h2>
+                    <h1>Kamila</h1>
+                    <p class="frase-hero">"Con la bendición de mis padres, tengo el honor de invitarlos a la celebración de mis XV años."</p>
+                    <div class="divider"></div>
+                    <p class="fecha-evento">26 de Diciembre de 2026</p>
+                    
+                    <h3 class="countdown-title">Faltan</h3>
+                    <div class="countdown-container" role="timer" aria-label="Cuenta regresiva para el evento">
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="dias">00</span>
+                            <span class="countdown-label">Días</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="horas">00</span>
+                            <span class="countdown-label">Horas</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="minutos">00</span>
+                            <span class="countdown-label">Min</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="segundos">00</span>
+                            <span class="countdown-label">Seg</span>
+                        </div>
+                    </div>
+                </header>
+            </div>
+        </section>
+
+        <!-- BLOQUE 2: UBICACIONES CON MAPAS -->
+        <section class="pergamino reveal-card">
+            <div class="pergamino-inner-border" aria-hidden="true"></div>
+            <svg class="corner-ornament corner-tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 52V22C12 16.4772 16.4772 12 22 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M16 16C24 16 28 22 24 28C20 34 14 28 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M16 16C16 24 22 28 28 24C34 20 28 14 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="15" cy="15" r="3" fill="currentColor"/>
+            </svg>
+            <svg class="corner-ornament corner-tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 52V22C12 16.4772 16.4772 12 22 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M16 16C24 16 28 22 24 28C20 34 14 28 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M16 16C16 24 22 28 28 24C34 20 28 14 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="15" cy="15" r="3" fill="currentColor"/>
+            </svg>
+            <svg class="corner-ornament corner-bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 52V22C12 16.4772 16.4772 12 22 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M16 16C24 16 28 22 24 28C20 34 14 28 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M16 16C16 24 22 28 28 24C34 20 28 14 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="15" cy="15" r="3" fill="currentColor"/>
+            </svg>
+            <svg class="corner-ornament corner-br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 52V22C12 16.4772 16.4772 12 22 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M16 16C24 16 28 22 24 28C20 34 14 28 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M16 16C16 24 22 28 28 24C34 20 28 14 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="15" cy="15" r="3" fill="currentColor"/>
+            </svg>
+
+            <div class="pergamino-body">
+                <h2 class="section-title">Ubicaciones</h2>
+                <div class="divider"></div>
+                
+                <div class="info-grid">
+                    <!-- TARJETA 1: IGLESIA -->
+                    <article class="info-card">
+                        <i class="fas fa-church" aria-hidden="true"></i>
+                        <h4>Parroquia de San Antonio de Padua</h4>
+                        <p class="hora">7:00 PM</p>
+                        <div class="map-container">
+                            <iframe 
+                                title="Mapa de Parroquia de San Antonio de Padua"
+                                src="https://maps.google.com/maps?q=Parroquia+de+San+Antonio+de+Padua+Aguascalientes&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                                allowfullscreen="" 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                        <a href="https://maps.app.goo.gl/11ERny1r5VqVkyQZ6" target="_blank" rel="noopener noreferrer" class="btn">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Ver Ruta
+                        </a>
+                    </article>
+
+                    <!-- TARJETA 2: SALÓN -->
+                    <article class="info-card">
+                        <i class="fas fa-glass-cheers" aria-hidden="true"></i>
+                        <h4>Salón Kadi</h4>
+                        <p class="hora">8:30 PM</p>
+                        <div class="map-container">
+                            <iframe 
+                                title="Mapa de Salón Kadi"
+                                src="https://maps.google.com/maps?q=Salon+Kadi+Aguascalientes&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                                allowfullscreen="" 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                        <a href="https://maps.app.goo.gl/11ERny1r5VqVkyQZ6" target="_blank" rel="noopener noreferrer" class="btn">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Ver Ruta
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOQUE 3: VESTIMENTA Y CONFIRMACIÓN -->
+        <section class="pergamino reveal-card">
+            <div class="pergamino-inner-border" aria-hidden="true"></div>
+            <svg class="corner-ornament corner-tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 52V22C12 16.4772 16.4772 12 22 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M16 16C24 16 28 22 24 28C20 34 14 28 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M16 16C16 24 22 28 28 24C34 20 28 14 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="15" cy="15" r="3" fill="currentColor"/>
+            </svg>
+            <svg class="corner-ornament corner-tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 52V22C12 16.4772 16.4772 12 22 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M16 16C24 16 28 22 24 28C20 34 14 28 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M16 16C16 24 22 28 28 24C34 20 28 14 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="15" cy="15" r="3" fill="currentColor"/>
+            </svg>
+            <svg class="corner-ornament corner-bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 52V22C12 16.4772 16.4772 12 22 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M16 16C24 16 28 22 24 28C20 34 14 28 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M16 16C16 24 22 28 28 24C34 20 28 14 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="15" cy="15" r="3" fill="currentColor"/>
+            </svg>
+            <svg class="corner-ornament corner-br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 52V22C12 16.4772 16.4772 12 22 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M16 16C24 16 28 22 24 28C20 34 14 28 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M16 16C16 24 22 28 28 24C34 20 28 14 16 16Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="15" cy="15" r="3" fill="currentColor"/>
+            </svg>
+
+            <div class="pergamino-body">
+                <!-- Vestimenta -->
+                <div class="dresscode-content">
+                    <h2 class="section-title">Vestimenta</h2>
+                    <div class="divider"></div>
+                    <i class="fas fa-user-tie" aria-hidden="true"></i>
+                    <p class="dresscode-label">Formal</p>
+                    <p class="dresscode-note">Favor de no utilizar vestimenta en <strong>tono vino</strong>.</p>
+                    <div class="swatch-wrapper" title="Tono Vino (#600b0b)" aria-label="Muestra de color vino reservado">
+                        <span class="swatch-ring"></span>
+                        <span class="color-circle"></span>
+                    </div>
+                </div>
+
+                <hr class="section-separator">
+
+                <!-- Confirmación -->
+                <div class="rsvp-content">
+                    <h2 class="section-title">Confirmación</h2>
+                    <div class="divider"></div>
+                    <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                    <p>Por favor confirma tu asistencia al:</p>
+                    <p class="rsvp-phone">449-321-5217</p>
+                    <a href="https://wa.me/524493215217?text=Hola,%20confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Kamila" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> Confirmar por WhatsApp
+                    </a>
+                </div>
+
+                <!-- Nota final -->
+                <div class="notas">
+                    <p><i class="fas fa-envelope-open-text" aria-hidden="true"></i> Habrá lluvia de sobres.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>Kamila</h3>
+        <p>¡Te esperamos para celebrar juntos este día tan especial!</p>
+    </footer>
+
+    <script>
+        /* --- 1. APERTURA DEL SOBRE DE BIENVENIDA --- */
+        function abrirInvitacion() {
+            try {
+                const screen = document.getElementById('envelopeScreen');
+                if (!screen || screen.classList.contains('is-opening')) return;
+
+                screen.classList.add('is-opening');
+                document.body.classList.remove('envelope-locked');
+
+                setTimeout(() => {
+                    screen.classList.add('is-opened');
+                    activarAnimacionesScroll();
+                }, 750);
+            } catch (error) {
+                console.error('Error al abrir el sobre:', error);
+            }
+        }
+
+        /* --- 2. ANIMACIONES AL HACER SCROLL (IntersectionObserver) --- */
+        function activarAnimacionesScroll() {
+            try {
+                const tarjetas = document.querySelectorAll('.reveal-card');
+                if (!('IntersectionObserver' in window)) {
+                    tarjetas.forEach(t => t.classList.add('is-visible'));
+                    return;
+                }
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry, idx) => {
+                        if (entry.isIntersecting) {
+                            setTimeout(() => {
+                                entry.target.classList.add('is-visible');
+                            }, idx * 140);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                tarjetas.forEach(tarjeta => observer.observe(tarjeta));
+            } catch (error) {
+                document.querySelectorAll('.reveal-card').forEach(t => t.classList.add('is-visible'));
+            }
+        }
+
+        /* --- 3. RESPLANDOR INTERACTIVO EN TARJETAS PERGAMINO --- */
+        document.querySelectorAll('.pergamino').forEach(card => {
+            const updateGlow = (clientX, clientY) => {
+                const rect = card.getBoundingClientRect();
+                const x = ((clientX - rect.left) / rect.width) * 100;
+                const y = ((clientY - rect.top) / rect.height) * 100;
+                card.style.setProperty('--mouse-x', `${x}%`);
+                card.style.setProperty('--mouse-y', `${y}%`);
+            };
+
+            card.addEventListener('mousemove', (e) => updateGlow(e.clientX, e.clientY));
+            card.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches[0]) {
+                    updateGlow(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+        });
+
+        /* --- 4. LIENZO AMBIENTAL: POLVO DORADO Y PÉTALOS DE ROSA VINO --- */
+        (function iniciarParticulasAmbientales() {
+            try {
+                const canvas = document.getElementById('ambientCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                let width = canvas.width = window.innerWidth;
+                let height = canvas.height = window.innerHeight;
+
+                window.addEventListener('resize', () => {
+                    width = canvas.width = window.innerWidth;
+                    height = canvas.height = window.innerHeight;
+                });
+
+                const numSparkles = width < 600 ? 28 : 48;
+                const numPetals = width < 600 ? 8 : 14;
+
+                const sparkles = Array.from({ length: numSparkles }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2.2 + 0.8,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: -(Math.random() * 0.4 + 0.15),
+                    alpha: Math.random() * 0.7 + 0.2,
+                    phase: Math.random() * Math.PI * 2
+                }));
+
+                const petals = Array.from({ length: numPetals }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 7 + 5,
+                    vy: Math.random() * 0.75 + 0.35,
+                    swayAmp: Math.random() * 1.2 + 0.4,
+                    swayFreq: Math.random() * 0.02 + 0.008,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.025,
+                    alpha: Math.random() * 0.35 + 0.2
+                }));
+
+                let frame = 0;
+                function animate() {
+                    ctx.clearRect(0, 0, width, height);
+                    frame++;
+
+                    for (const s of sparkles) {
+                        s.x += s.vx;
+                        s.y += s.vy;
+                        if (s.y < -10) { s.y = height + 10; s.x = Math.random() * width; }
+                        if (s.x < -10) s.x = width + 10;
+                        if (s.x > width + 10) s.x = -10;
+
+                        const twinkle = 0.45 + 0.55 * Math.sin(frame * 0.04 + s.phase);
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(243, 220, 162, ${s.alpha * twinkle})`;
+                        ctx.shadowBlur = 8;
+                        ctx.shadowColor = 'rgba(243, 220, 162, 0.8)';
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    }
+
+                    for (const p of petals) {
+                        p.y += p.vy;
+                        p.x += Math.sin(frame * p.swayFreq + p.angle) * p.swayAmp;
+                        p.angle += p.spin;
+
+                        if (p.y > height + 20) {
+                            p.y = -20;
+                            p.x = Math.random() * width;
+                        }
+
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.angle);
+                        ctx.beginPath();
+                        ctx.moveTo(0, -p.size);
+                        ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.4, p.size * 0.8, p.size * 0.8, 0, p.size);
+                        ctx.bezierCurveTo(-p.size * 0.8, p.size * 0.8, -p.size * 0.9, -p.size * 0.4, 0, -p.size);
+                        ctx.fillStyle = `rgba(115, 14, 14, ${p.alpha})`;
+                        ctx.fill();
+                        ctx.restore();
+                    }
+
+                    requestAnimationFrame(animate);
+                }
+
+                animate();
+            } catch (error) {
+                console.warn('No se pudo iniciar el lienzo ambiental:', error);
+            }
+        })();
+
+        /* --- 5. CUENTA REGRESIVA HACIA EL 26 DE DICIEMBRE DE 2026 A LAS 19:00:00 --- */
+        const fechaEvento = new Date("Dec 26, 2026 19:00:00").getTime();
+        let ultimoSegundo = null;
+
+        function actualizarCuentaRegresiva() {
+            try {
+                const ahora = new Date().getTime();
+                const diferencia = fechaEvento - ahora;
+                const contenedor = document.querySelector(".countdown-container");
+
+                if (!contenedor) return;
+
+                if (diferencia <= 0) {
+                    contenedor.innerHTML = "<h3 style='grid-column: 1 / -1; color: var(--color-vino); font-weight: 700;'>¡El gran día ha llegado!</h3>";
+                    return;
+                }
+
+                const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+                const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+                document.getElementById("dias").innerText = String(dias).padStart(2, "0");
+                document.getElementById("horas").innerText = String(horas).padStart(2, "0");
+                document.getElementById("minutos").innerText = String(minutos).padStart(2, "0");
+
+                const elSegundos = document.getElementById("segundos");
+                elSegundos.innerText = String(segundos).padStart(2, "0");
+
+                if (ultimoSegundo !== segundos) {
+                    ultimoSegundo = segundos;
+                    elSegundos.classList.remove("tick");
+                    void elSegundos.offsetWidth;
+                    elSegundos.classList.add("tick");
+                }
+            } catch (error) {
+                console.error('Error al actualizar la cuenta regresiva:', error);
+            }
+        }
+
+        actualizarCuentaRegresiva();
+        setInterval(actualizarCuentaRegresiva, 1000);
+    </script>
+</body>
+</html>
